@@ -12,7 +12,14 @@
 
 ## 2. 配置推送凭证（二选一）
 
-### 方式 A：Personal Access Token（推荐）
+### 方式 A：Windows 凭证管理器（已登录 GitHub 时推荐）
+
+```powershell
+cd d:\WorkSpace\Ai\zhuangleme
+git -c credential.helper=manager -c credential.https://github.com.helper=manager push -u origin main
+```
+
+### 方式 B：Personal Access Token
 
 1. GitHub → Settings → Developer settings → Personal access tokens
 2. 创建 token，勾选 `repo` 权限

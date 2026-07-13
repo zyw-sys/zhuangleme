@@ -16,3 +16,4 @@ __pycache__/
 *.tsbuildinfo
 terminals/
 .cursor/
+push_batch_*.json

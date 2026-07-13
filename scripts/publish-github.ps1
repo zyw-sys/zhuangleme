@@ -23,12 +23,11 @@ if (-not $env:GITHUB_TOKEN) {
   exit 1
 }
 
-$remote = "https://$($env:GITHUB_TOKEN)@github.com/$Owner/$Repo.git"
+$remote = "https://github.com/$Owner/$Repo.git"
 git remote remove origin 2>$null
 git remote add origin $remote
 
 Write-Host "==> 推送到 github.com/$Owner/$Repo ..."
-git push -u origin $Branch
-
-git remote set-url origin "https://github.com/$Owner/$Repo.git"
+# 绕过失效的 gh credential helper，使用 Windows Credential Manager
+git -c credential.helper=manager -c credential.https://github.com.helper=manager push -u origin $Branch
 Write-Host "==> 完成: https://github.com/$Owner/$Repo"
