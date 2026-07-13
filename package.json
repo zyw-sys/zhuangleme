@@ -1,0 +1,15 @@
+{
+  "name": "zhuangleme",
+  "private": true,
+  "version": "1.0.0",
+  "description": "装了吗 — 今天你装了吗？",
+  "scripts": {
+    "setup:server": "cd server && python setup_env.py && pip install -r requirements.txt",
+    "server": "cd server && python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload",
+    "admin": "cd admin && npm run dev",
+    "desktop": "cd desktop && npm run dev",
+    "desktop:web": "cd desktop && npm run dev:web",
+    "e2e": "cd server && python e2e_test.py",
+    "ai-smoke": "cd server && python ai_smoke_test.py"
+  }
+}
